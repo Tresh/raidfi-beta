@@ -481,7 +481,14 @@ function fnv1a(s) {
   return h.toString(16).padStart(8, "0");
 }
 function reviewIdempotencyKey(r) {
-  const payload = JSON.stringify([r.decision, r.points ?? null, r.score ?? null, r.notes ?? ""]);
+  const payload = JSON.stringify([
+    r.decision,
+    r.rating ?? null,
+    r.rater_type ?? null,
+    r.points ?? null,
+    r.score ?? null,
+    r.notes ?? ""
+  ]);
   return `mcp-${r.contribution_id}-${r.decision}-${fnv1a(payload)}`;
 }
 

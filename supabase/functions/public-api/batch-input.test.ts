@@ -1,9 +1,10 @@
 import { readBatchIdentifiers } from "./batch-input.ts";
+import { describe, expect, it } from "vitest";
 
-Deno.test("identifiers and handles resolve to the same batch input", () => {
+describe("readBatchIdentifiers", () => {
+  it("resolves identifiers and handles to the same batch input", () => {
   const identifiers = readBatchIdentifiers({ identifiers: ["alice", "bob"] });
   const handles = readBatchIdentifiers({ handles: ["alice", "bob"] });
-  if (JSON.stringify(identifiers) !== JSON.stringify(handles)) {
-    throw new Error("identifiers and handles must resolve to the same batch input");
-  }
+    expect(identifiers).toEqual(handles);
+  });
 });
