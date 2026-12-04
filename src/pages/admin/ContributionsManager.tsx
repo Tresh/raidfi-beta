@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Trash2, Search, Eye, X, Download, Loader2, ExternalLink, Check, XCircle, Star, FileText } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import ConfirmDialog from "@/components/admin/ConfirmDialog";
+import { escapeCsvCell } from "@/lib/csv-safety";
 
 const BATCH_SIZE = 30;
 
@@ -140,9 +141,9 @@ const ContributionsManager = () => {
   const handleExportCSV = () => {
     const headers = ["Email", "Post URL", "Type", "Points", "Status", "Manual Score", "AI Score", "Created At"];
     const csv = [
-      headers.join(","),
-      ...rows.map(r => [r.user_email, `"${r.post_url}"`, r.content_type || "post", r.points_earned, r.status,
-        r.manual_score ?? "", r.ai_score ?? "", r.created_at].join(",")),
+      headers.map(escapeCsvCell).join(","),
+      ...rows.map(r => [r.user_email, r.post_url, r.content_type || "post", r.points_earned, r.status,
+        r.manual_score ?? "", r.ai_score ?? "", r.created_at].map(escapeCsvCell).join(",")),
     ].join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const a = document.createElement("a");

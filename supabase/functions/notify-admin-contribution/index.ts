@@ -75,12 +75,10 @@ serve(async (req) => {
     // For now, let's just log the notification and rely on admin checking the dashboard.
     // We can enhance this with a proper email service later.
     
-    console.log(`New contribution pending approval:
-      - From: ${user_email}
-      - Post: ${post_url}
-      - ID: ${contribution_id}
-      - Admin emails: ${adminEmails.join(", ")}
-    `);
+    console.log("New contribution notification queued", {
+      contribution_id,
+      admin_count: adminEmails.length,
+    });
 
     // Try sending via the Lovable email API if available
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
@@ -98,9 +96,9 @@ serve(async (req) => {
               redirectTo: `${supabaseUrl.replace('.supabase.co', '.lovable.app')}/admin/contributions`,
             },
           });
-          console.log(`Notification sent to ${adminEmail}`);
+          console.log("Admin notification sent");
         } catch (emailErr) {
-          console.error(`Failed to notify ${adminEmail}:`, emailErr);
+          console.error("Failed to notify an admin");
         }
       }
     }
@@ -109,7 +107,7 @@ serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {
-    console.error("notify-admin error:", e);
+    console.error("notify-admin error");
     return new Response(
       JSON.stringify({ error: e instanceof Error ? e.message : "Unknown error" }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }

@@ -1,5 +1,9 @@
 # Work roadmap
 
+## Selected security findings (current request)
+- [x] Fix and validate 17 selected findings; leave unrelated findings unchanged
+- [ ] Resolve three beta welcome-email findings after the verified-email delivery decision
+
 ## Part 1 — Backend (current scope)
 - [x] 1. Outstanding backend items from Steps 2 and 3 (1.1 and 1.2 complete; 1.3–1.6 underway)
 - [ ] 2. Core scoring logic from reputation spec v1.3

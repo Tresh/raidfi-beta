@@ -103,8 +103,10 @@ const Login = () => {
     await supabase.rpc("claim_project_memberships" as any);
     const { data: isProjectAcct } = await supabase.rpc("has_role", { _user_id: user.id, _role: "project_admin" as any });
     if (isProjectAcct) { sessionStorage.removeItem("raidfi_pending_code"); return routeAfterLogin(user.id); }
+    const code = (codeOverride ?? sessionStorage.getItem("raidfi_pending_code") ?? "").trim().toUpperCase();
     const { data: profile } = await supabase.from("profiles").select("*").eq("user_id", user.id).maybeSingle();
     if (profile) {
+      sessionStorage.removeItem("raidfi_pending_code");
       const updates: any = {};
       if (!(profile as any).referral_code) {
         const { data: codeData } = await supabase.rpc("generate_referral_code");
@@ -113,23 +115,21 @@ const Login = () => {
       if (Object.keys(updates).length) await supabase.from("profiles").update(updates).eq("user_id", user.id);
       return routeAfterLogin(user.id);
     }
-    const isGoogle = user.app_metadata?.provider === "google";
-    const code = (codeOverride ?? sessionStorage.getItem("raidfi_pending_code") ?? "").trim().toUpperCase();
-    if (isGoogle) {
-      let allowed = false;
-      if (code) {
-        const err = await validateCode(code, cleanEmail);
-        if (err) {
-          if (codeOverride) { toast({ title: "Invalid beta code", description: err, variant: "destructive" }); return; }
-        } else allowed = true;
-      }
-      if (!allowed) {
-        const { data: emailExists } = await supabase.rpc("check_email_exists", { check_email: cleanEmail });
-        allowed = !!emailExists;
-      }
-      if (!allowed) { setEmail(cleanEmail); setNeedCode(true); return; }
-      await supabase.rpc("consume_beta_code" as any, { _code: code || null, _email: cleanEmail, _referred_by: refCode });
+
+    let allowed = false;
+    if (code) {
+      const err = await validateCode(code, cleanEmail);
+      if (err) {
+        if (codeOverride) { toast({ title: "Invalid beta code", description: err, variant: "destructive" }); return; }
+      } else allowed = true;
     }
+    if (!allowed) {
+      const { data: emailExists } = await supabase.rpc("check_email_exists", { check_email: cleanEmail });
+      allowed = !!emailExists;
+    }
+    if (!allowed) { setEmail(cleanEmail); setNeedCode(true); return; }
+
+    await supabase.rpc("consume_beta_code" as any, { _code: code || null, _email: cleanEmail, _referred_by: refCode });
     sessionStorage.removeItem("raidfi_pending_code");
     await supabase.from("profiles").insert({
       user_id: user.id, email: cleanEmail, waitlist_completed: true, referred_by: refCode, beta_code: code || "AUTO_ACCEPTED",
@@ -197,6 +197,7 @@ const Login = () => {
     }
     const pwErr = validatePassword(password);
     if (pwErr) { setLoading(false); toast({ title: "Weak password", description: pwErr, variant: "destructive" }); return; }
+    if (code) sessionStorage.setItem("raidfi_pending_code", code);
     const { error: suErr } = await supabase.auth.signUp({
       email: cleanEmail, password, options: { emailRedirectTo: oauthReturnPath(sessionStorage.getItem("raidfi_next")) !== "/" ? new URL(oauthReturnPath(sessionStorage.getItem("raidfi_next")), window.location.origin).href : `${window.location.origin}/email-verified` },
     });
@@ -209,7 +210,6 @@ const Login = () => {
       });
       return;
     }
-    await supabase.rpc("consume_beta_code" as any, { _code: code || null, _email: cleanEmail, _referred_by: refCodeValue() });
     setSentVerification(true);
     setLoading(false);
   };

@@ -54,12 +54,7 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const action = String(body.action ?? "status");
 
-    // `register` is safe to call unauthenticated: both the webhook URL and the
-    // secret token are derived server-side, so a caller can only (re)install the
-    // canonical webhook - never point the bot somewhere else.
-    const selfHeal = action === "register" || action === "selftest";
-
-    if (!bootstrap && !selfHeal) {
+    if (!bootstrap) {
       if (!authHeader.startsWith("Bearer ")) return json({ error: "Unauthorized" }, 401);
       const { data: userRes } = await admin.auth.getUser(authHeader.replace("Bearer ", ""));
       const user = userRes?.user;

@@ -99,6 +99,24 @@ serve(async (req) => {
       serviceKey,
     );
 
+    if (!internal && kind === "feed" && contribution_id) {
+      const { data: contribution } = await supabase
+        .from("contributions")
+        .select("user_id")
+        .eq("id", contribution_id)
+        .maybeSingle();
+      if (!contribution) {
+        return new Response(JSON.stringify({ error: "Contribution not found" }), {
+          status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      if (contribution.user_id !== callerId) {
+        return new Response(JSON.stringify({ error: "Forbidden" }), {
+          status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
+
     // For raw/test sends, require admin
     if (!internal && (kind === "test" || (!contribution_id && !task_id && rawText))) {
       const { data: isAdmin } = await supabase.rpc("has_role", {
