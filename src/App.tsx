@@ -198,41 +198,33 @@ const App = () => {
           display: grid;
           place-items: center;
           padding: 40px 20px;
-          background: #f5f6f8;
-          color: #172033;
+          background: hsl(var(--background));
+          color: hsl(var(--foreground));
           font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
         .beta-pause-root *, .beta-pause-root *::before, .beta-pause-root *::after { box-sizing: border-box; }
         .pause-panel {
           width: min(100%, 620px);
           padding: clamp(28px, 6vw, 56px);
-          border: 1px solid #e6e8ed;
+          border: 1px solid hsl(var(--border));
           border-radius: 20px;
-          background: #fff;
-          box-shadow: 0 18px 55px rgba(23, 32, 51, 0.06);
+          background: hsl(var(--card));
+          box-shadow: 0 18px 55px hsl(var(--primary) / 0.08);
         }
         .pause-kicker {
           display: flex;
           align-items: center;
           gap: 9px;
-          color: #6a7281;
+          color: hsl(var(--muted-foreground));
           font-size: 11px;
           font-weight: 700;
           letter-spacing: .14em;
           text-transform: uppercase;
         }
-        .pause-dot { width: 7px; height: 7px; border-radius: 50%; background: #d1845c; }
-        .pause-code {
-          margin-top: 42px;
-          color: #e8ebf0;
-          font-size: clamp(58px, 14vw, 92px);
-          font-weight: 750;
-          line-height: .9;
-          letter-spacing: -.075em;
-        }
+        .pause-dot { width: 7px; height: 7px; border-radius: 50%; background: hsl(var(--accent)); }
         .pause-panel h1 {
-          margin: 20px 0 0;
-          color: #172033;
+          margin: 28px 0 0;
+          color: hsl(var(--foreground));
           font-size: clamp(32px, 7vw, 46px);
           font-weight: 650;
           letter-spacing: -.045em;
@@ -241,7 +233,7 @@ const App = () => {
         .pause-subtitle {
           max-width: 470px;
           margin: 16px 0 0;
-          color: #667085;
+          color: hsl(var(--muted-foreground));
           font-size: 16px;
           line-height: 1.7;
         }
@@ -253,16 +245,16 @@ const App = () => {
           gap: 10px;
           margin-top: 28px;
           padding: 0 20px;
-          border: 1px solid #172033;
+          border: 1px solid hsl(var(--primary));
           border-radius: 10px;
-          background: #172033;
-          color: #fff;
+          background: hsl(var(--primary));
+          color: hsl(var(--primary-foreground));
           font-size: 14px;
           font-weight: 650;
           text-decoration: none;
           transition: background .16s ease, transform .16s ease;
         }
-        .pause-primary:hover { background: #27344b; transform: translateY(-1px); }
+        .pause-primary:hover { background: hsl(var(--primary) / 0.9); transform: translateY(-1px); }
         .pause-disclosure {
           width: 100%;
           display: flex;
@@ -272,23 +264,23 @@ const App = () => {
           margin-top: 30px;
           padding: 18px 0 0;
           border: 0;
-          border-top: 1px solid #eceef2;
+          border-top: 1px solid hsl(var(--border));
           background: transparent;
-          color: #394357;
+          color: hsl(var(--primary));
           font: inherit;
           font-size: 13px;
           font-weight: 650;
           text-align: left;
           cursor: pointer;
         }
-        .pause-disclosure:hover { color: #111827; }
+        .pause-disclosure:hover { color: hsl(var(--accent)); }
         .pause-announcement {
           margin-top: 18px;
           padding: 22px;
-          border: 1px solid #e8eaf0;
+          border: 1px solid hsl(var(--border));
           border-radius: 13px;
-          background: #fafbfc;
-          color: #535e70;
+          background: hsl(var(--card));
+          color: hsl(var(--muted-foreground));
           font-size: 13px;
           line-height: 1.65;
         }
@@ -299,11 +291,11 @@ const App = () => {
           margin: 18px 0;
           padding: 14px 15px;
           border-radius: 9px;
-          background: #f0f2f5;
-          color: #3a4558;
+          background: hsl(var(--muted));
+          color: hsl(var(--foreground));
         }
         .pause-dates p { display: flex; justify-content: space-between; gap: 12px; }
-        .pause-dates strong { color: #172033; font-weight: 650; text-align: right; }
+        .pause-dates strong { color: hsl(var(--primary)); font-weight: 650; text-align: right; }
         .pause-purge { margin-top: 14px !important; }
         .pause-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
         .pause-action {
@@ -312,22 +304,21 @@ const App = () => {
           align-items: center;
           justify-content: center;
           padding: 0 13px;
-          border: 1px solid #dfe3e9;
+          border: 1px solid hsl(var(--border));
           border-radius: 8px;
-          background: #fff;
-          color: #27344b;
+          background: hsl(var(--card));
+          color: hsl(var(--primary));
           font-size: 12px;
           font-weight: 650;
           text-decoration: none;
           transition: background .15s ease, border-color .15s ease;
         }
-        .pause-action:hover { border-color: #bfc6d1; background: #f7f8fa; }
-        .pause-action-delete { color: #8b3e3e; }
-        .pause-action-delete:hover { border-color: #e6caca; background: #fff9f9; }
+        .pause-action:hover { border-color: hsl(var(--accent)); background: hsl(var(--accent) / 0.08); }
+        .pause-action-delete { color: hsl(var(--destructive)); }
+        .pause-action-delete:hover { border-color: hsl(var(--destructive) / 0.4); background: hsl(var(--destructive) / 0.05); }
         @media (max-width: 520px) {
           .beta-pause-root { padding: 20px 14px; }
           .pause-panel { border-radius: 16px; }
-          .pause-code { margin-top: 34px; }
           .pause-dates p { display: block; }
           .pause-dates strong { display: block; text-align: left; }
           .pause-actions { flex-direction: column; }
@@ -337,7 +328,6 @@ const App = () => {
       <main className="beta-pause-root">
         <section className="pause-panel" aria-labelledby="pause-title">
           <div className="pause-kicker"><span className="pause-dot" aria-hidden="true" />Beta notice</div>
-          <div className="pause-code" aria-hidden="true">404</div>
           <h1 id="pause-title">Beta is paused</h1>
           <p className="pause-subtitle">
             The RaidFi beta environment is currently paused while we prepare the next release.
