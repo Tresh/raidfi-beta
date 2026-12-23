@@ -165,7 +165,7 @@ import { useState } from "react";
 const App = () => {
   const REQUEST_DEADLINE = "January 25, 2027";
   const PURGE_DATE = "February 3, 2027";
-  const SUPPORT_EMAIL = "support@raidfi.site";
+  const SUPPORT_EMAIL = "hello@raidfi.site";
   const [announcementOpen, setAnnouncementOpen] = useState(false);
 
   const exportBody = [
