@@ -273,7 +273,6 @@ const App = () => {
           text-align: left;
           cursor: pointer;
         }
-        .pause-disclosure:hover { color: hsl(var(--accent)); }
         .pause-announcement {
           margin-top: 18px;
           padding: 22px;
@@ -327,7 +326,6 @@ const App = () => {
       `}</style>
       <main className="beta-pause-root">
         <section className="pause-panel" aria-labelledby="pause-title">
-          <div className="pause-kicker"><span className="pause-dot" aria-hidden="true" />Beta notice</div>
           <h1 id="pause-title">Beta is paused</h1>
           <p className="pause-subtitle">
             The RaidFi beta environment is currently paused while we prepare the next release.
